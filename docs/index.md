@@ -23,8 +23,7 @@ loop: **Init → Check → Fresh Review → Proof Card** (`PASS`, `NEEDS_WORK`, 
 {: .note }
 > **Initialize & verify any agent's changes** — `wukong init` detects your repo
 > toolchain and scaffolds `.wukong/checks.json` + `.wukong/review-policy.md`. Run
-> `wukong check` offline, `wukong gate` for checks + fresh-context review, and
-> `wukong summary` for a sanitized PR Delivery Proof Card.
+> `wukong check` without a model or `wukong gate --summary` for checks, fresh review and a current card.
 
 {: .note }
 > **Loop until ready** — `/loop` and `wukong loop` work on one fixed goal, run real
@@ -62,15 +61,11 @@ Windows users can download the matching x64 or ARM64 ZIP from the
 Download the adjacent `.sha256` file too, then follow the exact verification,
 extraction, and `PATH` steps in [Getting Started](/getting-started/#windows).
 
-## Quickstart: Init → Check → Gate
+## First run
 
-```bash
-cd your-project
-wukong init       # Detect toolchains, scaffold .wukong/, test provider
-wukong check      # Deterministic offline checks + risk scan (reviewer: not_run)
-wukong gate       # Checks + risk scan + fresh-context review (PASS / NEEDS_WORK / ERROR)
-wukong summary    # Sanitized PR-ready Markdown Delivery Proof Card
-```
+In a trusted repository with dependencies installed, run `wukong init` to create settings. Review `.wukong/checks.json` before running `wukong check`. Project scripts can use the network. No independent model runs during this check.
+
+After confirming provider settings, destination and cost, use `wukong gate --summary` for independent review and a current proof card. `wukong summary` reads history. Never use an older card to replace a failed attempt. See [Getting started](/getting-started/) for separate steps.
 
 ## Or start a bounded Loop
 

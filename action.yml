@@ -1,0 +1,20 @@
+name: Wukong PR Gate
+description: Verify a trusted pull request checkout and report the verdict on its head commit.
+inputs:
+  github-token:
+    description: GitHub Actions token with checks and pull-requests write access.
+    default: ${{ github.token }}
+  wukong-path:
+    description: Path to a trusted Wukong CLI with PR Gate support.
+    default: wukong
+  command:
+    description: Optional project check command. Defaults to Wukong project check discovery.
+  reviewer:
+    description: Configured reviewer backend (auto, provider, claude, codex, or gemini).
+    default: auto
+outputs:
+  verdict:
+    description: PASS, NEEDS_WORK or ERROR
+runs:
+  using: node24
+  main: scripts/pr-gate.mjs

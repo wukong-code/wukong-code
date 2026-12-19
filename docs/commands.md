@@ -60,13 +60,15 @@ Detect project toolchains, scaffold `.wukong/checks.json` and
 
 ```bash
 wukong init
-wukong init --yes
-wukong init --dry-run
+wukong init --test-provider
+wukong init --json
 ```
+
+Only `--test-provider` requests connectivity testing. Inspect the generated commands before using them.
 
 ### `wukong check`
 
-Run deterministic project checks and read-only risk scan offline without invoking
+Run project scripts and risk scanning locally. Scripts may use the network. This runs without invoking
 an AI reviewer. Output explicitly includes `reviewer: not_run` so offline check
 passes are never mistaken for a complete Gate `PASS`.
 
@@ -83,21 +85,23 @@ the current working tree or `git diff` without starting `/loop`. Exits with
 
 ```bash
 wukong gate
-wukong gate --diff HEAD~1..HEAD
 wukong gate --summary
 wukong gate --json
 ```
 
+Check the model destination and cost before running Gate. Use the current `--summary` output for this attempt. For committed pull requests, see the [0.3.0 PR Gate preview](/pr-gate/).
+
 ### `wukong summary`
 
+This is history. Do not use an older successful card to replace a failed attempt.
 Render or save a sanitized PR-ready Markdown Delivery Proof Card from a previous
 `gate` or `loop` run, disclosing unverified areas and excluding source code,
 diffs, transcripts, secrets, and home paths by default.
 
 ```bash
 wukong summary
-wukong summary --save .wukong/proof-card.md
-wukong summary --run-id <runId>
+wukong summary --out .wukong/proof-card.md
+wukong summary --run <runId>
 ```
 
 ### `wukong`

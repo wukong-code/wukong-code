@@ -90,7 +90,8 @@ teardown() {
     [[ "$output" == *"Wukong Code installed to:"* ]]
     [[ "$output" == *"wukong init"* ]]
     [[ "$output" == *"wukong check"* ]]
-    [[ "$output" == *"wukong gate"* ]]
+    [[ "$output" == *"wukong gate --summary"* ]]
+    [[ "$output" == *"No AI reviewer runs during check"* ]]
 }
 
 @test "respects WUKONG_INSTALL_DIR override" {

@@ -25,7 +25,7 @@ headless Loop run-plans.
 
 - macOS, Linux, or Windows
 - A local workspace directory
-- An API key for a supported model provider
+- A supported provider API key for AI review or Loop. Local project checks need no model.
 
 Wukong calls the provider API you configure. BYOK does not mean a local model.
 Device Login is optional and is used for account features. It does not provide
@@ -85,43 +85,30 @@ Native macOS and Linux installations upgrade in place after checking the
 release SHA-256. Windows native installations open the download path when an
 automatic replacement is unavailable.
 
-## Initialize your repository & test a model
+## Initialize a trusted project
 
-Run the initialization wizard in your project root to auto-detect toolchains
-(Node/pnpm/npm/yarn, Python, Rust, Go, or monorepo workspaces), scaffold
-`.wukong/checks.json` and `.wukong/review-policy.md`, and verify your provider:
+Install project dependencies first. Run the following steps separately. The stable CLI detects tools and writes `.wukong/checks.json` and `.wukong/review-policy.md`.
 
-```bash
+```sh
 cd your-project
 wukong init
-wukong provider test
 ```
 
-You can also start the TUI or manage providers non-interactively:
+Inspect the configured commands first. Project scripts can access the network. Local checks run without an AI reviewer and report `reviewer: not_run`.
 
-```bash
-wukong provider --help
-wukong provider list
-wukong provider test <providerId>
-```
-
-## Run quick checks, standalone gate, and proof summary
-
-After any AI coding agent (or manual edit) modifies your workspace:
-
-```bash
-# Offline deterministic checks + risk scan (explicitly prints reviewer: not_run)
+```sh
 wukong check
-
-# Full checks + risk scan + isolated fresh-context review (PASS / NEEDS_WORK / ERROR)
-wukong gate
-
-# Render a sanitized PR-ready Markdown Delivery Proof Card
-wukong summary
 ```
 
-By default, `wukong summary` excludes source code, diffs, transcripts, secrets,
-and home paths while clearly disclosing any unverified areas.
+## Optional independent review
+
+Confirm the model destination and cost. Use `wukong provider list` to inspect configuration and `wukong provider test <providerId>` to explicitly test connectivity. Gate reruns project checks and can send review context to your configured model.
+
+```sh
+wukong gate --summary
+```
+
+Inspect this run's card before sharing. If it fails, fix the cause and rerun. Use `wukong summary --run <runId>` only to inspect history. The [PR and checklist preview](/pr-gate/) is separate from the stable download.
 
 ## Or run a Loop
 

@@ -13,14 +13,23 @@ wukong --version
 
 ## Start
 
-Initialize checks and provider connectivity in your project, then run the gate:
+Start in a trusted project with its dependencies installed. Initialization writes settings. Provider tests require an explicit `--test-provider`.
 
-```bash
+```sh
 cd your-project
 wukong init
+```
+
+Inspect the commands in `.wukong/checks.json`. Scripts can access the network. This step runs without an AI reviewer.
+
+```sh
 wukong check
-wukong gate
-wukong summary
+```
+
+Confirm your model provider, data destination and cost before requesting independent review. Never substitute a previous card if this run fails.
+
+```sh
+wukong gate --summary
 ```
 
 Or configure your model provider directly and open the TUI:
@@ -36,7 +45,7 @@ Inside the TUI:
 /loop add input validation to the signup form
 ```
 
-Wukong writes the change, runs your repository's checks, reviews the result, and
+Loop writes the change, runs your repository's checks, reviews the result, and
 fixes blocking findings. A Gate or Loop ends with a clear `PASS`, `NEEDS_WORK`, or
 `ERROR` result.
 
