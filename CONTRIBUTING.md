@@ -16,6 +16,7 @@ does not accept code changes to the CLI or generated binaries.
   a public issue with sensitive details
 
 Documentation in this repository is public, including files omitted from navigation.
+Use English for all documentation, metadata and release notes. Keep translations in the private documentation workspace.
 Keep business experiments, candidate pricing, production usage statistics, and
 private operations in the private website repository. Before publishing documentation sources,
 review and update `docs/public-documents.json`, then run

@@ -125,4 +125,4 @@ release that introduces that endpoint.
 - Latest version: `https://wukong.today/latest.json`
 - Announcements: `https://wukong.today/cli/announcements.json`
 - Releases: `https://github.com/wukong-code/wukong-code/releases`
-- Changelog: [CHANGELOG.md](../CHANGELOG.md)
+- Changelog: [CHANGELOG.md](https://github.com/wukong-code/wukong-code/blob/main/CHANGELOG.md)

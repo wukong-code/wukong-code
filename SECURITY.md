@@ -10,8 +10,11 @@ separate private systems and are outside this repository's MIT source scope.
 
 ## Supported Versions
 
-Security fixes are provided for the latest stable `0.1.x` release. The current
-stable release is `v0.1.2`; older releases may not receive security updates.
+The current stable release is [v0.2.0 · Fiery Eyes](docs/releases/0.2.0.md).
+
+The existing support policy below covers the `0.1.x` series and earlier.
+Security fixes are provided for the latest stable `0.1.x` release. Older
+releases may not receive security updates.
 
 | Version | Supported |
 |---------|-----------|

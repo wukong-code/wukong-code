@@ -8,7 +8,7 @@ permalink: /commands/
 
 # Command Reference
 
-This reference describes the public v0.2.0 binary.
+This reference describes the public v0.2.0 binary. Start with **Fiery Eyes** for independent verification. Use `check` for local checks, `gate` for checks plus a fresh review, and `summary` to inspect a previous result. The planned 72 Transformations browser workflow is outside this command reference.
 
 The immutable `0.1.0-rc.1` prerelease remains a historical candidate evidence
 snapshot for the earlier `v0.1.0` command surface.
@@ -69,11 +69,11 @@ Only `--test-provider` requests connectivity testing. Inspect the generated comm
 ### `wukong check`
 
 Run project scripts and risk scanning locally. Scripts may use the network. This runs without invoking
-an AI reviewer. Output explicitly includes `reviewer: not_run` so offline check
-passes are never mistaken for a complete Gate `PASS`.
+an AI reviewer. Output includes `reviewer: not_run`. A warning can exit 0. Use `--strict` to fail the check on a flagged risk, as in the [skipped login test](/getting-started/#catch-a-skipped-login-test). Only a full Gate can return `PASS`.
 
 ```bash
 wukong check
+wukong check --strict
 wukong check --json
 ```
 
@@ -89,7 +89,7 @@ wukong gate --summary
 wukong gate --json
 ```
 
-Check the model destination and cost before running Gate. Use the current `--summary` output for this attempt. For committed pull requests, see the [0.3.0 PR Gate preview](/pr-gate/).
+Check the model destination and cost before running Gate. Use the current `--summary` output for this attempt. For committed pull requests, see the [PR Gate development preview](/pr-gate/).
 
 ### `wukong summary`
 

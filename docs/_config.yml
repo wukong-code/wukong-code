@@ -1,5 +1,5 @@
 title: Wukong Code Docs
-description: Wukong Code documentation — Resume unfinished work and Loop until the change is ready.
+description: Wukong Code is an independent QA partner for developers. Run local checks, review changes and see what remains unverified.
 remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-remote-theme

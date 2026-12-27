@@ -1,19 +1,12 @@
 # Wukong Code Documentation
 
-These docs describe the current public release, **v0.2.0**, as the stable
-default. The immutable
-[`v0.1.0-rc.1`](https://github.com/wukong-code/wukong-code/releases/tag/v0.1.0-rc.1)
-prerelease remains the candidate evidence snapshot.
+Wukong Code is an independent QA partner for developers. These docs describe the current public release, **v0.2.0**, with a free, local-first CLI and your choice of model provider.
 
-The 0.2.0 release introduces Standalone Gate & Proof Foundation commands
-(`wukong init`, `wukong provider test`, `wukong check`, `wukong gate`,
-`wukong summary`), tiered CLI/TUI command discovery (`wukong help --all`), and
-single-confirm headless run-plans while keeping the MIT free, local-first, BYOK
-boundary intact.
+- **[Fiery Eyes](./releases/0.2.0.md)** is available now. `wukong check` runs project checks and scans for risks. A full Gate also requires a fresh review. Inspect a sanitized summary before sharing it.
+- **[72 Transformations](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md)** is the v0.3.0 plan. Wukong would explore different paths through a local web app, then use Fiery Eyes to check whether the same steps still fail after a fix.
+- The [PR Gate preview](./pr-gate.md) works with committed changes in a development build. Browser exploration is still planned.
 
-Wukong Code has one primary verification flow: give any coding agent or `/loop`
-your goal, run deterministic checks plus fresh-context review via `wukong gate`,
-and share sanitized evidence with `wukong summary`.
+Maintain public documentation in English. Keep translations and internal planning material in the private documentation workspace.
 
 ## Contents
 

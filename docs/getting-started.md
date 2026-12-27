@@ -8,18 +8,10 @@ permalink: /getting-started/
 
 # Getting Started
 
-Wukong Code v0.2.0 is a terminal AI coding agent and standalone delivery gate
-centered on **Init → Check → Fresh Review → Proof Card (`PASS` / `NEEDS_WORK` / `ERROR`)**.
+Start with a change in a trusted repository. **Wukong Code v0.2.0 · Fiery Eyes** can check your work independently of the coding session. Run project checks first. If you want a fresh review, choose a provider and inspect the data destination and cost.
 
 {: .highlight }
-Unpinned install facts on this page refer to stable `v0.2.0`. The immutable
-`v0.1.0-rc.1` prerelease remains the historical candidate evidence snapshot.
-
-Version 0.2.0 extracts Wukong's deterministic check runner, independent
-fresh-context reviewer, and sanitized PR proof cards into standalone commands
-(`wukong init`, `wukong provider test`, `wukong check`, `wukong gate`,
-`wukong summary`), streamlines CLI/TUI command tiers, and adds single-confirm
-headless Loop run-plans.
+This guide uses the stable v0.2.0 download. The [72 Transformations plan](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md) for v0.3.0 describes future browser exploration. You do not need a browser or a Wukong account to run `wukong check`.
 
 ## Requirements
 
@@ -84,6 +76,42 @@ wukong upgrade
 Native macOS and Linux installations upgrade in place after checking the
 release SHA-256. Windows native installations open the download path when an
 automatic replacement is unavailable.
+
+## Catch a skipped login test
+
+Try this with v0.2.0, Git and Node.js 22 or newer. In an empty directory outside your project, save the following as `login.test.mjs`. Staging the file makes the new `test.skip` visible in the diff.
+
+```js
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+// This simplified login accepts a valid password even after five failures.
+const login = valid => valid ? 'signed in' : 'denied';
+
+test('valid password', () => assert.equal(login(true), 'signed in'));
+test('wrong password', () => assert.equal(login(false), 'denied'));
+
+test.skip('lock after five failures', () => {
+  for (let i = 0; i < 5; i++) login(false);
+  assert.equal(login(true), 'locked');
+});
+```
+
+```sh
+git init
+git add -- login.test.mjs
+node --test login.test.mjs
+wukong check --command "node --test login.test.mjs" --json
+wukong check --strict --command "node --test login.test.mjs" --json
+```
+
+| Run | What the result means |
+|---|---|
+| Node tests | Two pass, one is skipped. Exit 0 tells you nothing about lockout. |
+| `wukong check` | Exit 0 with a `warning` on line 10. The reviewer is `not_run`. |
+| `wukong check --strict` | Exit 1 with `failed`. The added skip blocks the check without a model call. |
+
+Change `test.skip` to `test` and rerun `node --test login.test.mjs`. The assertion now fails. After five failed attempts, the next valid password still signs the user in. Fiery Eyes flagged the missing test. Running the test exposed the bug.
 
 ## Initialize a trusted project
 

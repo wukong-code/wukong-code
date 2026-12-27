@@ -1,51 +1,34 @@
 ---
 layout: default
 title: Wukong Code Documentation
-description: Install and use Wukong Code v0.2.0, an agent-agnostic standalone verification gate, sanitized proof card generator, and local BYOK AI coding loop.
+description: Use Wukong Code v0.2.0 to check a change, run an independent review, and see which results you can rely on.
 nav_order: 1
 permalink: /
 ---
 
-# Any AI writes the code. Wukong proves it's ready.
+# What did your tests actually check?
 
 {: .fs-6 .fw-300 }
-Wukong Code is a local-first CLI verification & delivery gate plus bounded coding
-loop: **Init → Check → Fresh Review → Proof Card** (`PASS`, `NEEDS_WORK`, or `ERROR`).
+Wukong Code is an independent QA partner for developers. **Fiery Eyes**, available in v0.2.0, reruns your project checks and flags risks. Ask for a separate review to see what still needs attention.
 
 [Install v0.2.0](#install){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Download Wukong Code](https://wukong.today/download){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [View the release](https://github.com/wukong-code/wukong-code/releases/tag/v0.2.0){: .btn .fs-5 .mb-4 .mb-md-0 }
 
+{: .note }
+> **Planned for v0.3.0** · [72 Transformations](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md) would let Wukong explore different ways to reach a goal in a local web app, then replay a problem to verify the fix. The stable CLI and the [PR Gate preview](/pr-gate/) do not include this workflow.
+
 ---
 
-## Standalone Gate & Loop workflow
+## Check a change with Fiery Eyes
 
-{: .note }
-> **Initialize & verify any agent's changes** — `wukong init` detects your repo
-> toolchain and scaffolds `.wukong/checks.json` + `.wukong/review-policy.md`. Run
-> `wukong check` without a model or `wukong gate --summary` for checks, fresh review and a current card.
+The login example runs three tests. Two pass. One skips the check that should lock the account after five failed attempts. The test command exits 0.
 
-{: .note }
-> **Loop until ready** — `/loop` and `wukong loop` work on one fixed goal, run real
-> project checks, review from a fresh read-only context, and fix blocking findings.
+- `wukong check` flags the added `test.skip` on line 10. No model is required.
+- `wukong check --strict` exits 1 for that risk. Restoring the test exposes the lockout bug.
+- If you want a fresh review of a change, configure your own model provider and run `wukong gate --summary`.
 
-{: .note }
-> **Stop instead of drift** — keeps the goal fixed, remembers earlier blockers,
-> and stops with `NEEDS_WORK` or `ERROR` when checks fail or progress stalls.
-
-{: .note }
-> **Resume unfinished work** — continue local Codex, Claude Code, Cursor, Kimi Code, or Grok
-> sessions without modifying the source session or replaying old tools.
-
-{: .note }
-> **Experimental roles and subagents** — after explicitly enabling
-> `experimental.role_profiles`, transform Wukong for focused work, delegate an
-> independent task, and inspect background agents without creating a second
-> workflow. They are not part of the default command surface.
-
-{: .note }
-> **BYOK** — choose your provider and model API. Wukong does not require a local
-> model. Device Login is optional and does not gate local Loops.
+[Reproduce the skipped login test](/getting-started/#catch-a-skipped-login-test)
 
 ## Install
 
@@ -67,7 +50,11 @@ In a trusted repository with dependencies installed, run `wukong init` to create
 
 After confirming provider settings, destination and cost, use `wukong gate --summary` for independent review and a current proof card. `wukong summary` reads history. Never use an older card to replace a failed attempt. See [Getting started](/getting-started/) for separate steps.
 
-## Or start a bounded Loop
+## Optional coding workflows
+
+If you also want Wukong to edit code, use a bounded Loop. You can resume a local coding session, choose an experimental role or delegate a task. See [Getting Started](/getting-started/) for permissions and limits.
+
+### Or start a bounded Loop
 
 ```bash
 # Start the TUI
