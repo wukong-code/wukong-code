@@ -8,13 +8,13 @@ nav_order: 4
 
 # Verify a pull request with Wukong
 
-This guide covers an **experimental extension of Fiery Eyes** for committed changes. The v0.2.0 stable CLI supports local Gate. For this preview you need a development build that exposes `gate --ci` and the Action source in this repository. Live Check and comment updates still need verification.
+This guide covers an **experimental extension of Fiery Eyes** for committed changes. In v0.3.0 enable `WUKONG_CODE_EXPERIMENTAL_PR_GATE=1` to use `gate --ci`.
 
-The [v0.3.0 plan for 72 Transformations](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md) focuses on exploring web apps. This PR workflow reports evidence from project checks and review. It does not explore the app for you.
+[72 Transformations](/releases/0.3.0/) handles browser exploration independently of the PR workflow.
 
 ## Try a manual report first
 
-The v0.2.0 download has no initialization preview or per-item checklist. With a preview build, inspect `wukong init --dry-run` before writing settings. Follow the [checklist guide](https://github.com/wukong-code/wukong_cli/blob/main/docs/user-guide.md) to bind required items to the current check output. A zero script exit alone cannot verify an omitted item.
+Enable `WUKONG_CODE_EXPERIMENTAL_ACCEPTANCE=1` for checklist evidence. Inspect `wukong init --dry-run` before writing settings. Follow the [checklist guide](https://github.com/wukong-code/wukong_cli/blob/main/docs/user-guide.md) to bind required items to the current check output. A zero script exit alone cannot verify an omitted item.
 
 For an invited trial, use the current `gate --summary` output. Inspect the card, remove private names or paths, and manually attach it to the matching PR head. Identify the objective, check configuration, execution time, reviewer status, gaps and next action. After any push, mark the old card stale and rerun against the new head. A local check without independent review cannot grant a Gate PASS.
 

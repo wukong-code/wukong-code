@@ -1,19 +1,19 @@
 ---
 layout: default
 title: Commands
-description: Wukong Code v0.2.0 CLI and TUI reference for init, check, gate, summary, Loop, run-plans, providers, permissions, and deterministic Gate outcomes.
+description: Wukong Code v0.3.0 CLI and TUI reference for init, check, gate, summary, Loop, run-plans, providers, permissions, and deterministic Gate outcomes.
 nav_order: 3
 permalink: /commands/
 ---
 
 # Command Reference
 
-This reference describes the public v0.2.0 binary. Start with **Fiery Eyes** for independent verification. Use `check` for local checks, `gate` for checks plus a fresh review, and `summary` to inspect a previous result. The planned 72 Transformations browser workflow is outside this command reference.
+This reference describes the public v0.3.0 binary. Start with **Fiery Eyes** for independent verification. Use `check` for local checks, `gate` for checks plus a fresh review, and `summary` to inspect a previous result. With the [optional browser setup](/releases/0.3.0/), use `wukong explore URL --goal "..."`, `wukong explore --report TASK_ID` and `wukong explore --replay TASK_ID`. Use `wukong explore --export TASK_ID` to preview a regression test.
 
 The immutable `0.1.0-rc.1` prerelease remains a historical candidate evidence
 snapshot for the earlier `v0.1.0` command surface.
 
-The 0.2.0 release organizes CLI commands into core (`wukong --help`), advanced,
+The 0.3.0 release organizes CLI commands into core (`wukong --help`), advanced,
 and diagnostic/compatibility tiers (`wukong help --all`) and promotes
 `init`, `check`, `gate`, `summary`, and `provider test` as standalone top-level
 entry points while preserving all `0.1.x` compatibility commands.

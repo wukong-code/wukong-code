@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wukong Code Documentation
-description: Use Wukong Code v0.2.0 to check a change, run an independent review, and see which results you can rely on.
+description: Use Wukong Code v0.3.0 to check a change, run an independent review, and see which results you can rely on.
 nav_order: 1
 permalink: /
 ---
@@ -9,14 +9,14 @@ permalink: /
 # What did your tests actually check?
 
 {: .fs-6 .fw-300 }
-Wukong Code is an independent QA partner for developers. **Fiery Eyes**, available in v0.2.0, reruns your project checks and flags risks. Ask for a separate review to see what still needs attention.
+Wukong Code is an independent QA partner for developers. **Fiery Eyes**, available in v0.3.0, reruns your project checks and flags risks. Ask for a separate review to see what still needs attention.
 
-[Install v0.2.0](#install){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Install v0.3.0](#install){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Download Wukong Code](https://wukong.today/download){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[View the release](https://github.com/wukong-code/wukong-code/releases/tag/v0.2.0){: .btn .fs-5 .mb-4 .mb-md-0 }
+[View the release](https://github.com/wukong-code/wukong-code/releases/tag/v0.3.0){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 {: .note }
-> **Planned for v0.3.0** · [72 Transformations](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md) would let Wukong explore different ways to reach a goal in a local web app, then replay a problem to verify the fix. The stable CLI and the [PR Gate preview](/pr-gate/) do not include this workflow.
+> **New in v0.3.0** · [72 Transformations](/releases/0.3.0/) lets you try the same goal under different browser conditions and replay a failure. Browser setup is optional.
 
 ---
 
@@ -40,7 +40,7 @@ wukong --version
 ```
 
 Windows users can download the matching x64 or ARM64 ZIP from the
-[release page](https://github.com/wukong-code/wukong-code/releases/tag/v0.2.0).
+[release page](https://github.com/wukong-code/wukong-code/releases/tag/v0.3.0).
 Download the adjacent `.sha256` file too, then follow the exact verification,
 extraction, and `PATH` steps in [Getting Started](/getting-started/#windows).
 
@@ -82,7 +82,7 @@ before a Gate verdict is reported separately as `STOPPED_BY_USER`. Start with th
 
 ## Current product boundary
 
-The v0.2.0 release keeps all local verification gates and Loops free and
+The v0.3.0 release keeps all local verification gates and Loops free and
 bring-your-own-key, without a Guest trial, sign-in requirement, or monthly account
 limit. The default per-run Loop safety limit is 10 iterations and can be changed
 explicitly. There is no public paid plan, Checkout, hosted report workflow,

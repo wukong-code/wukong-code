@@ -4,7 +4,7 @@
 
 **[Fiery Eyes · v0.2.0](docs/releases/0.2.0.md), available now.** Run your project's checks, inspect risks in a change, and request a fresh review. Wukong gives you a summary you can check against the results.
 
-**[72 Transformations · v0.3.0](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md), planned.** Give Wukong a local web app and a user goal. The plan is to try different paths, reproduce problems and test the fix under the same conditions. Browser exploration is not in the stable download.
+**[72 Transformations · v0.3.0](docs/releases/0.3.0.md), opt-in.** Give Wukong a local web page and a goal. Try another path, such as copying with permission denied, and verify the fix with the same steps.
 
 Free, local-first, bring-your-own-key CLI for macOS, Linux, and Windows.
 
@@ -71,14 +71,11 @@ wukong loop --plan .wukong/run-plan.json --approve-plan <planDigest>
 
 Missing decisions fail closed instead of starting silently.
 
-## What's new in v0.2.0
+## What's new in v0.3.0
 
-`0.2.0` launches the Standalone Gate & Proof Foundation: `wukong init`,
-`wukong provider test`, model-free `wukong check`, standalone
-fresh-context `wukong gate`, sanitized PR proof cards via `wukong summary`,
-tiered CLI/TUI command discovery (`wukong help --all`), and single-confirm
-headless run-plans. See the
-[v0.2.0 release notes](https://github.com/wukong-code/wukong-code/releases/tag/v0.2.0)
+Enable `WUKONG_CODE_EXPERIMENTAL_EXPLORE=1` to try 72 Transformations on a disposable local web page. [Install the optional browser driver](docs/releases/0.3.0.md), reproduce a finding and replay the same case after a fix. Export a regression test for Node.js, Vitest or Playwright Test after reviewing its source.
+
+[v0.3.0 release notes](https://github.com/wukong-code/wukong-code/releases/tag/v0.3.0)
 for the complete release record.
 
 ## Privacy

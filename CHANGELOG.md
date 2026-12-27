@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Added
+- 72 Transformations, an opt-in local Chromium workflow. Reproduce findings, replay frozen cases and export regression tests after review.
+- Preview setup with `wukong init --dry-run`. Try checklist evidence and committed PR verification behind separate flags.
+
+### Changed
+- Fiery Eyes reports gaps in test evidence and preserves file locations in large and untracked changes.
+
 ## [0.2.0] - 2026-11-24
 
 ### Added

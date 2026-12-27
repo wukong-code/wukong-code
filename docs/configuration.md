@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Configuration
-description: Configure Wukong Code v0.2.0 providers, .wukong project checks and review policy, permissions, local state, Resume sources, upgrades, and privacy boundaries.
+description: Configure Wukong Code v0.3.0 providers, .wukong project checks and review policy, permissions, local state, Resume sources, upgrades, and privacy boundaries.
 nav_order: 4
 permalink: /configuration/
 ---

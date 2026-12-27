@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Getting Started
-description: Install Wukong Code v0.2.0, initialize .wukong checks, configure a BYOK provider, run standalone gate & summary, or run a Loop on macOS, Linux, or Windows.
+description: Install Wukong Code v0.3.0, initialize .wukong checks, configure a BYOK provider, run standalone gate & summary, or run a Loop on macOS, Linux, or Windows.
 nav_order: 2
 permalink: /getting-started/
 ---
 
 # Getting Started
 
-Start with a change in a trusted repository. **Wukong Code v0.2.0 · Fiery Eyes** can check your work independently of the coding session. Run project checks first. If you want a fresh review, choose a provider and inspect the data destination and cost.
+Start with a change in a trusted repository. **Wukong Code v0.3.0 · Fiery Eyes** can check your work independently of the coding session. Run project checks first. If you want a fresh review, choose a provider and inspect the data destination and cost.
 
 {: .highlight }
-This guide uses the stable v0.2.0 download. The [72 Transformations plan](https://github.com/wukong-code/wukong_cli/blob/c7e6f2fc6ddab3ca1e83ac356e997ac758e8abe6/docs/design/0.3.0-72-transformations.md) for v0.3.0 describes future browser exploration. You do not need a browser or a Wukong account to run `wukong check`.
+To try local browser exploration, follow the [opt-in setup for 72 Transformations](/releases/0.3.0/). You can run the checks below without a browser.
 
 ## Requirements
 
@@ -38,7 +38,7 @@ verifies its SHA-256 file.
 ### Windows
 
 Download the matching Windows x64 or ARM64 ZIP from the
-[release page](https://github.com/wukong-code/wukong-code/releases/tag/v0.2.0),
+[release page](https://github.com/wukong-code/wukong-code/releases/tag/v0.3.0),
 along with its adjacent `.sha256` file. In PowerShell, verify and extract it:
 
 ```powershell
@@ -79,7 +79,7 @@ automatic replacement is unavailable.
 
 ## Catch a skipped login test
 
-Try this with v0.2.0, Git and Node.js 22 or newer. In an empty directory outside your project, save the following as `login.test.mjs`. Staging the file makes the new `test.skip` visible in the diff.
+Try this with v0.3.0, Git and Node.js 22 or newer. In an empty directory outside your project, save the following as `login.test.mjs`. Staging the file makes the new `test.skip` visible in the diff.
 
 ```js
 import test from 'node:test';
